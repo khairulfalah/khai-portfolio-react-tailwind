@@ -1,30 +1,30 @@
-import {  AboutSection } from "../components/AboutSection";
-import { ContactSection } from "../components/ContactSection";
-import { Footer } from "../components/Footer";
+import { Link } from "react-router-dom";
 import { HeroSection } from "../components/HeroSection";
-import { Navbar } from "../components/Navbar";
-import { ProjectSection } from "../components/ProjectSection";
+import { AboutSection } from "../components/AboutSection";
 import { SkillSection } from "../components/SkillsSection";
-import { StarBackground } from "../components/StarBackground";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { ExperienceSection } from "../components/ExperienceSection";
+import { ProjectSection } from "../components/ProjectSection";
+import { CertificationSection } from "../components/CertificationSection";
+import { ContactSection } from "../components/ContactSection";
+import { SectionTitle } from "../components/SectionTitle";
+import { BlogCard } from "../components/BlogCard";
+import { sortedPosts } from "../data/posts";
 
-export const Home = () => {
-  return (
-    <div className="min-h-screen bg-background text-foreground overlow-x-hidden">
-      {/*Theme Toggle */}
-      <ThemeToggle />
-      {/* Background Effects */}
-      <StarBackground/>
-      {/* Navbar*/}
-      <Navbar/>
-      {/*Main Content */}
-      <HeroSection/>
-      <AboutSection/>
-      <SkillSection/>
-      <ProjectSection/>
-      <ContactSection/>
-      {/*Footer */}
-      <Footer/>
-    </div>
-  );
-};
+export const Home = () => (
+  <>
+    <HeroSection />
+    <AboutSection />
+    <SkillSection />
+    <ExperienceSection />
+    <ProjectSection />
+    <CertificationSection />
+    <section id="blog-preview" className="mx-auto max-w-6xl px-5 py-14">
+      <SectionTitle>Tulisan terbaru</SectionTitle>
+      <div className="grid gap-4 md:grid-cols-2">
+        {sortedPosts().slice(0, 4).map((p) => <BlogCard key={p.slug} post={p} />)}
+      </div>
+      <Link to="/blog" className="mt-6 inline-block text-sm text-primary hover:underline">Lihat semua artikel</Link>
+    </section>
+    <ContactSection />
+  </>
+);

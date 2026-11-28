@@ -1,71 +1,35 @@
-import { ArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Github, Linkedin, Mail, MapPin, User } from "lucide-react";
+import { profile } from "@/data/site";
 
-export const HeroSection = () => {
-  return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center px-4"
-    >
-      <div className="container max-w-4xl mx-auto z-10">
-        
-        {/* GRID WRAPPER */}
-        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+const btn = "rounded-xl border border-border bg-card px-4 py-2 text-sm transition-colors hover:border-primary";
 
-          {/* LEFT — IMAGE + NAME */}
-          <div className="flex flex-col items-center md:items-start space-y-6">
-
-            {/* IMAGE */}
-            <div
-              className="
-                w-40 h-40
-                sm:w-48 sm:h-48
-                md:w-56 md:h-56
-                rounded-full overflow-hidden
-              "
-            >
-              <img
-                src="/projects/profile.png"
-                alt="Khairul Falah"
-                className="w-full h-full object-cover "
-              />
-            </div>
-
-            {/* NAME */}
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-center md:text-left">
-              <span className="opacity-0 animate-fade-in animate-fade-in-delay-1"> Hi, I’m </span>
-              <span className="text-primary opacity-0 animate-fade-in-delay-1">
-                Khairul
-              </span>
-              <span className="text-gradient ml-2 opacity-0 animate-fade-in-delay-2">
-                Falah
-              </span>
-            </h1>
-
-          </div>
-
-          {/* RIGHT — TEXT */}
-          <div className="space-y-6 text-center md:text-left mt-25">
-            <p className="text-base sm:text-lg md:text-xl text-muted-foreground opacity-0 animate-fade-in-delay-3">
-              I design and develop secure, scalable web and mobile applications.
-              With a strong foundation in Information Technology, I work across the stack using
-              JavaScript, React Native, Java, and AWS.
-            </p>
-
-            <div className="pt-4 opacity-0 animate-fade-in-delay-4 flex justify-center md:justify-start">
-              <a href="#project" className="cosmic-button">
-                View My Work
-              </a>
-            </div>
-          </div>
-
-        </div>
+export const HeroSection = () => (
+  <section id="home" className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <p className="font-mono text-sm text-primary">$ whoami</p>
+      <h1 className="mt-3 text-4xl font-bold md:text-5xl">{profile.name}</h1>
+      <p className="mt-2 text-lg text-primary">IT Support Engineer · Cloud Operations · DevOps Enthusiast</p>
+      <h2 className="mt-6 text-2xl font-semibold">Building Reliable IT Infrastructure, Exploring Cloud Engineering &amp; DevOps.</h2>
+      <p className="mt-4 max-w-xl text-muted-foreground">
+        IT Support professional with hands-on experience in hardware, networking, system administration, and IT operations.
+        Building on that foundation with Cloud Engineering, containerization, automation, and DevOps practices.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href="/#projects" className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90">Explore My Projects</a>
+        <Link to="/blog" className={btn}>Read Technical Blog</Link>
+        <a href={profile.cv} download className={btn}>Download CV</a>
+        <a href="/#contact" className={btn}>Contact Me</a>
       </div>
-
-      {/* SCROLL */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
-        <span className="text-sm text-muted-foreground mb-2"> Scroll </span>
-        <ArrowDown className="h-5 w-5 text-primary" />
+      <div className="mt-6 flex items-center gap-4 text-muted-foreground">
+        <a aria-label="GitHub" href={profile.github} target="_blank" rel="noreferrer" className="hover:text-primary"><Github /></a>
+        {profile.linkedin && <a aria-label="LinkedIn" href={profile.linkedin} target="_blank" rel="noreferrer" className="hover:text-primary"><Linkedin /></a>}
+        <a aria-label="Email" href={`mailto:${profile.email}`} className="hover:text-primary"><Mail /></a>
+        <span className="flex items-center gap-1 text-sm"><MapPin size={16} />{profile.location}</span>
       </div>
-    </section>
-  );
-};
+    </div>
+    <div className="mx-auto flex aspect-square w-56 items-center justify-center rounded-2xl border border-border bg-card text-muted-foreground md:w-72" role="img" aria-label="Foto profil (placeholder)">
+      <User size={64} />
+    </div>
+  </section>
+);

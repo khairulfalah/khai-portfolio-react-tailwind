@@ -1,61 +1,40 @@
-import { cn } from "@/lib/utils";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X, Terminal } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
-const navItems = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Contact", href: "#contact" },
+const links = [
+  ["Home", "/"], ["About", "/#about"], ["Skills", "/#skills"], ["Experience", "/#experience"],
+  ["Projects", "/#projects"], ["Certifications", "/#certifications"], ["Blog", "/blog"], ["Contact", "/#contact"],
 ];
 
 export const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+  const [open, setOpen] = useState(false);
   return (
-    <nav
-      className={cn(
-        "fixed w-full z-40 transition-all duration-300",
-        isScrolled
-          ? "py-4 bg-background/80 backdrop-blur-md shadow-xs"
-          : "py-5"
-      )}
-    >
-      <div className="container flex items-center justify-between">
-
-        {/* LOGO — TAMPIL DI MOBILE & DESKTOP */}
-        <a
-          href="#hero"
-          className="text-xl font-bold text-primary flex items-center"
-        >
-          <span className="relative z-10">
-            <span className="text-glow text-foreground">Khai</span> Portfolio
-          </span>
-        </a>
-
-        {/* NAV ITEMS — HANYA DESKTOP */}
-        <div className="hidden md:flex space-x-8">
-          {navItems.map((item, key) => (
-            <a
-              key={key}
-              href={item.href}
-              className="text-foreground/80 hover:text-primary transition-colors duration-300"
-            >
-              {item.name}
-            </a>
-          ))}
-        </div>
-
+    <header className="sticky top-0 z-40 px-3 pt-3">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-border bg-card shadow-sm transition-colors duration-300">
+        <nav className="flex items-center justify-between gap-4 px-5 py-3" aria-label="Main">
+          <Link to="/" className="flex items-center gap-2 font-semibold text-primary"><Terminal size={18} />Khairul Falah</Link>
+          <ul className="hidden gap-5 text-sm font-medium lg:flex">
+            {links.map(([l, h]) => (
+              <li key={h}><Link to={h} className="transition-colors hover:text-primary">{l}</Link></li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button className="rounded-lg bg-background p-2 lg:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </nav>
+        {open && (
+          <ul className="border-t border-border px-5 pb-3 lg:hidden">
+            {links.map(([l, h]) => (
+              <li key={h}><Link to={h} onClick={() => setOpen(false)} className="block py-2 text-muted-foreground hover:text-primary">{l}</Link></li>
+            ))}
+          </ul>
+        )}
       </div>
-    </nav>
+    </header>
   );
 };

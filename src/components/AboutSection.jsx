@@ -1,84 +1,27 @@
-import { Briefcase, Code, User } from "lucide-react";
+import { SectionTitle } from "./SectionTitle";
 
+const focus = [
+  "IT Support & IT Infrastructure", "System Administration", "Network Engineering", "Cloud Engineering & Operations",
+  "DevOps & Infrastructure Automation", "Containerization & Orchestration",
+];
 
-export const AboutSection = () => {
-    return (
-        <section id="about" className="py-24 px-4 relative">
-            {" "}
-            <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-                    About <span className="text-primary"> Me</span>
-                </h2>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    <div className="space-y-6">
-                        <h3 className="text-2xl font-semibold">
-                            Passionate FullStack Web & Mobile Dev
-                        </h3>
-                        <p className="text-muted-foreground">
-                        With a background in Information Technology from Bina Sarana Informatika University, I develop modern web and mobile applications that prioritize performance, scalability, and security using technologies like JavaScript, Java, and cloud services.
-
-                        </p>
-
-                        <p className="text-muted-foreground">
-                        I enjoy transforming ideas into well-structured solutions by combining clean code,
-                        thoughtful architecture, Restful Api, and understanding of network  principles.
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-                            <a href="#contact" className="cosmic-button">
-                                {" "}
-                                Get In Touch
-                            </a>
-                            <a href="" className="px-6 py-2 rounded-full border border-primary text-primary hover:bg-primary/10 transition-colors duration-300">
-                                Download Cv
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-6">
-                        <div className="gradient-border p-6 card-hover">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                <Code className="h-6 w-6 text-primary" />
-                                </div>
-                                <div className="text-left">
-                                    <h4 className="font-semibold text-lg"> Full-Stack Development </h4>
-                                    <p className="text-muted-foreground">
-                                        Building high-performance web and mobile applications with scalable, secure, and maintainable architectures using modern technologies.
-                                    </p>
-                                </div>
-                            </div>
-                            </div>  
-                        <div className="gradient-border p-6 card-hover">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                <User className="h-6 w-6 text-primary" />
-                                </div>
-                                <div className="text-left">
-                                    <h4 className="font-semibold text-lg"> Web & Mobile Engineering </h4>
-                                    <p className="text-muted-foreground">
-                                        Transforming ideas into structured digital solutions thoughtful system design, and cross-platform development.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="gradient-border p-6 card-hover">
-                            <div className="flex items-start gap-4">
-                                <div className="p-3 rounded-full bg-primary/10">
-                                <Briefcase className="h-6 w-6 text-primary" />
-                                </div>
-                                <div className="text-left">
-                                    <h4 className="font-semibold text-lg"> Technology & Architecture </h4>
-                                    <p className="text-muted-foreground">
-                                        Delivering reliable solutions by leveraging JavaScript, Java, cloud services.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
+export const AboutSection = () => (
+  <section id="about" className="mx-auto max-w-6xl px-5 py-14">
+    <SectionTitle>About</SectionTitle>
+    <div className="grid gap-8 md:grid-cols-2">
+      <div className="space-y-4 leading-7 text-muted-foreground">
+        <p>Sejak 2018 saya bekerja langsung dengan perangkat, jaringan, dan server: IT support dan hardware, konfigurasi router dan switch, deployment VPS, serta hosting aplikasi. Saya lulusan Bachelor of Information Technology dari Universitas Bina Sarana Informatika (IPK 3.77 / 4.00, lulus 2025).</p>
+        <p>Dari troubleshooting perangkat dan jaringan, saya melangkah ke Cloud Operations dan DevOps Tools didalam proyek yang saya sering gunakan: AWS, Linux, Docker, Kubernetes, CI/CD, dan Infrastructure as Code.</p>
+        <p>Yang saya bawa ke tim: pola pikir troubleshooting, fokus pada keandalan infrastruktur, dokumentasi teknis yang rapi, kerja sama tim, dan kebiasaan belajar terus-menerus.</p>
+      </div>
+      <div className="rounded-2xl border border-border bg-card p-5">
+        <h3 className="font-semibold">Fokus profesional</h3>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {focus.map((x) => <li key={x} className="rounded-md bg-background px-2 py-1 font-mono text-xs text-muted-foreground">{x}</li>)}
+        </ul>
+        <h3 className="mt-6 font-semibold">Pendidikan</h3>
+        <p className="mt-1 text-sm text-muted-foreground">Bachelor of Information Technology, Universitas Bina Sarana Informatika · IPK 3.77 / 4.00 · 2025</p>
+      </div>
+    </div>
+  </section>
+);

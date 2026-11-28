@@ -1,6 +1,3 @@
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export const cn = (...inputs) => {
-    return twMerge(clsx(inputs));
-};
+export const cn = (...c) => c.filter(Boolean).join(" ");
+export const fmt = (d) =>
+  new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });

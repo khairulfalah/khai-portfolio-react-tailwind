@@ -1,52 +1,24 @@
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const ThemeToggle = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    const storageTheme = localStorage.getItem("theme");
-
-    if (storageTheme === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDarkMode(true);
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
-    }
-  }, []);
+  const [isDarkMode, setIsDarkMode] = useState(() => document.documentElement.classList.contains("dark"));
 
   const toggleTheme = () => {
-    if (isDarkMode) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDarkMode(true);
-    }
+    const next = !isDarkMode;
+    document.documentElement.classList.toggle("dark", next);
+    try { localStorage.setItem("theme", next ? "dark" : "light"); } catch { /* storage tidak tersedia */ }
+    setIsDarkMode(next);
   };
 
   return (
     <button
       onClick={toggleTheme}
-      className={cn(
-        "fixed top-4 right-4 z-50",
-        "p-2 rounded-full",
-        "bg-card border border-border shadow-md",
-        "transition-colors duration-300",
-        "focus:outline-hidden"
-      )}
-      aria-label="Toggle Theme"
+      className={cn("rounded-lg bg-background p-2 text-muted-foreground transition-colors duration-300 hover:text-primary focus:outline-hidden")}
+      aria-label={isDarkMode ? "Ganti ke tema terang" : "Ganti ke tema gelap"}
     >
-      {isDarkMode ? (
-        <Sun className="h-5 w-5 text-yellow-400" />
-      ) : (
-        <Moon className="h-5 w-5 text-yellow-300" />
-      )}
+      {isDarkMode ? <Sun className="h-5 w-5 text-yellow-400" /> : <Moon className="h-5 w-5" />}
     </button>
   );
 };
