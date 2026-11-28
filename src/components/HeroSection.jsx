@@ -7,7 +7,7 @@ const btn = "rounded-xl border border-border bg-card px-4 py-2 text-sm transitio
 export const HeroSection = () => (
   <section id="home" className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr]">
     <div>
-      <p className="font-mono text-sm text-primary">$ whoami</p>
+      <p className="font-mono text-sm text-primary">whoami</p>
       <h1 className="mt-3 text-4xl font-bold md:text-5xl">{profile.name}</h1>
       <p className="mt-2 text-lg text-primary">IT Support Engineer · Cloud Operations · DevOps Enthusiast</p>
       <h2 className="mt-6 text-2xl font-semibold">Building Reliable IT Infrastructure, Exploring Cloud Engineering &amp; DevOps.</h2>

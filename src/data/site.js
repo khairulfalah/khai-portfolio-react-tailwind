@@ -3,7 +3,7 @@ export const profile = {
   email: "khairultm13@gmail.com",
   github: "https://github.com/khairulfalah",
   linkedin: import.meta.env.VITE_LINKEDIN_URL || "", // isi di file .env, contoh: VITE_LINKEDIN_URL=https://linkedin.com/in/...
-  site: "https://khai-portofolio-react-tailwind.vercel.app",
+  site: "https://khai-portfolio-react-tailwind.vercel.app",
   location: "Indonesia",
   cv: "/cv/khairul-falah-cv.pdf",
   tagline: "IT Support | Cloud Operations | DevOps",
